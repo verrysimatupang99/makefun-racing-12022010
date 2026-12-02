@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132229">
+  <title>Arunika Ember GP</title>
+  <link rel="stylesheet" href="./styles/interface.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <main id="game-shell" aria-label="Arunika Ember GP">
+    <canvas id="race-canvas"></canvas>
+    <div id="speed-haze" aria-hidden="true"></div>
+    <div id="vignette" aria-hidden="true"></div>
+
+    <section id="race-hud" class="hidden" aria-label="race instruments">
+      <div class="hud-panel hud-position">
+        <span class="hud-kicker">POSITION</span>
+        <strong id="hud-position">P8/8</strong>
+        <span id="hud-lap">LAP 1/3</span>
+      </div>
+      <div class="hud-panel hud-race-status">
+        <span id="hud-event">Sawah Emas Ribbon</span>
+        <strong id="hud-race-note">FINAL LAP</strong>
+        <span id="hud-weather">Terrace Sunrise</span>
+      </div>
+      <div class="hud-panel hud-timing">
+        <span class="hud-kicker">RACE TIME</span>
+        <strong id="hud-time">0:00.000</strong>
+        <span id="hud-best">BEST --:--.---</span>
+      </div>
+      <ol id="hud-standings" aria-label="race standings"></ol>
+      <div class="hud-panel hud-speed">
+        <span class="hud-kicker">SPEED</span>
+        <strong><span id="hud-speed">0</span><small> km/h</small></strong>
+        <div class="meter"><i id="hud-speed-bar"></i></div>
+      </div>
+      <div class="hud-panel hud-systems">
+        <label>EMBER BOOST <b id="hud-boost-text">45%</b></label>
+        <div class="meter boost"><i id="hud-boost-bar"></i></div>
+        <label>TIRE GRIP <b id="hud-grip-text">100%</b></label>
+        <div class="meter grip"><i id="hud-grip-bar"></i></div>
+        <p id="hud-state-line">W/↑ throttle · S/↓ brake · SPACE drift · E boost</p>
+      </div>
+      <div class="hud-panel hud-map-wrap">
+        <canvas id="minimap" width="220" height="160"></canvas>
+        <span id="hud-track-name">TRACK MAP</span>
+      </div>
+      <div id="hud-corner-call" class="corner-call">BRAKE · RIGHT 3</div>
+      <div id="race-messages" aria-live="polite"></div>
+      <div id="countdown-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+    </section>
+
+    <section id="screen-root" aria-live="polite"></section>
+    <div id="toast-stack" aria-live="polite"></div>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

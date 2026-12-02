@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arunika Ember GP</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #101c24; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720" aria-label="Arunika Ember GP preview"></canvas>
+<script type="module">
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const mode = new URLSearchParams(location.search).get('shot') || 'cover';
+  ctx.fillStyle = '#10222c'; ctx.fillRect(0,0,1280,720);
+  const sky = ctx.createLinearGradient(0,0,0,430);
+  sky.addColorStop(0,'#f6a84d'); sky.addColorStop(.55,'#753f4f'); sky.addColorStop(1,'#173948');
+  ctx.fillStyle = sky; ctx.fillRect(0,0,1280,470);
+  ctx.fillStyle = '#132f31'; ctx.fillRect(0,420,1280,300);
+  ctx.fillStyle = '#23252a';
+  ctx.beginPath(); ctx.moveTo(480,720); ctx.lineTo(620,420); ctx.lineTo(690,420); ctx.lineTo(850,720); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#f4d35e';
+  for (let i=0;i<8;i++) ctx.fillRect(650-i*2,455+i*34,8,20);
+  ctx.fillStyle = '#f8f2dd'; ctx.font = '700 54px system-ui'; ctx.fillText('ARUNIKA EMBER GP',80,105);
+  ctx.font = '700 28px system-ui'; ctx.fillText(mode.toUpperCase(),82,154);
+  ctx.fillStyle = '#d94f30'; ctx.fillRect(600,570,120,44);
+  ctx.fillStyle = '#101c24'; ctx.fillRect(620,548,80,28);
+  ctx.fillStyle = '#f8f2dd'; ctx.font = '700 22px monospace'; ctx.fillText('LAP 1/3   000 km/h',82,650);
+</script>
+</body>
+</html>
